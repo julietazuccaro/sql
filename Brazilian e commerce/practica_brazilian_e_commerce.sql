@@ -52,3 +52,11 @@ INNER JOIN geolocation AS t2
 ON t1.seller_zip_code_prefix = t2.geolocation_zip_code_prefix
 WHERE seller_city = 'curitiba';
 
+-- Selecciona los order_id donde el valor del flete (freight_value) fue mayor al precio del producto (price). Muestra ambos valores para comparar.
+SELECT order_id, freight_value, price FROM order_items
+WHERE freight_value > price;
+
+-- Cuenta cuántas reseñas (order_reviews) tienen una puntuación (review_score) de 5,
+-- pero no dejaron ningún mensaje escrito (el campo review_comment_message está vacío o es nulo).
+SELECT COUNT(review_id) AS total FROM order_reviews
+WHERE review_score  = 5 AND review_comment_message IS NULL;
